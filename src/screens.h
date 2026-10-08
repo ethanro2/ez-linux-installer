@@ -1,3 +1,6 @@
+#ifndef SCREENS_H
+#define SCREENS_H
+
 #include <string>
 #include <vector>
 #include <iostream>
@@ -19,14 +22,17 @@ class screen{
         void clearDisplay(); 
 
         std::string userInput;
-
-
+        bool getStatus();
+        void setStatus(bool newStatus);
 
 
     private:
         std::string name;
         int screenID;
+        bool status = false; // ONLY USED FOR SCREENS 3, 5, and possibly 6. These screens do not have user input to proceed
 };
+
+#endif
 
 
 

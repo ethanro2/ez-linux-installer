@@ -4,7 +4,7 @@ This programs' purpose is to simplify and automate most of the process for insta
 
 ## Description
 
-Through discussions with many people, with varying levels of tech literacy, I found a common factor amongst those who had an interst in Linux but had not yet tried it: uncertainty and unconfidence. Many people felt that they had to have greater computer skills
+Through discussions with many people, with varying levels of tech literacy, I found a common factor amongst those who had an interest in Linux but had not yet tried it: uncertainty and unconfidence. Many people felt that they had to have greater computer skills in order to not make damaging errors in the processing of installing it to their computer. As such, I was inspired to make this program that automates the process, relying on the user to simply select the downloaded distro file, select a drive to write to, and then reboot their computer. This program completes the tasks of writing the distro, opening the boot menu and acccessing the distro installation process.
 
 ## Getting Started
 

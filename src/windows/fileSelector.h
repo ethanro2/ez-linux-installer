@@ -1,0 +1,16 @@
+#ifndef FILESELECTOR_H
+#define FILESELECTOR_H
+
+#include <string>
+
+
+
+/* 
+BOTH OF THESE NEED TO BE ALTERED/IMPLEMENTED TO RETURN A FILE AND DRIVE. ATM ALL THEY DO IS OPEN THE WINDOWS FILE SELECTOR.
+*/
+std::string openFilePicker();
+
+void driveSelector(); //THIS NEEDS TO BE IMPLEMENTED.
+
+#endif
+

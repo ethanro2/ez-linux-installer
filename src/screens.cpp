@@ -38,6 +38,13 @@ void screen::clearDisplay() {
     cout << "\033[2J\033[1;1H"; // ANSI escape code to clear terminal?
 }
 
+bool screen::getStatus() {
+    return status;
+}
+
+void screen::setStatus(bool newStatus) {
+    status = newStatus;
+}
 
 
 
