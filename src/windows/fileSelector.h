@@ -10,7 +10,7 @@ BOTH OF THESE NEED TO BE ALTERED/IMPLEMENTED TO RETURN A FILE AND DRIVE. ATM ALL
 */
 std::string openFilePicker();
 
-void driveSelector(); //THIS NEEDS TO BE IMPLEMENTED.
+std::string driveSelector(); //THIS NEEDS TO BE IMPLEMENTED.
 
 #endif
 
