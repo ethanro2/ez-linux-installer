@@ -1,10 +1,7 @@
 #include <iostream>
-#include "src/screens.h"
+#include <string>
 #include "src/windows/fileSelector.h"
-#include "src/screenController.h"
-#include "src/all.h"
-
-using namespace std;
+#include "src/windows/writeToDrive.h"
 
 int main() {
    
