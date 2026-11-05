@@ -6,11 +6,11 @@
 
 
 /* 
-BOTH OF THESE NEED TO BE ALTERED/IMPLEMENTED TO RETURN A FILE AND DRIVE. ATM ALL THEY DO IS OPEN THE WINDOWS FILE SELECTOR.
+
 */
 std::string openFilePicker();
 
-std::string driveSelector(); //THIS NEEDS TO BE IMPLEMENTED.
+std::string driveSelector(); 
 
 #endif
 

@@ -24,7 +24,7 @@ struct allScreens {
     "Version 1.0 - To contribute or report issues, do so at the GitHub repo.", 0);
 
     screen fileConfirmation = screen("EZ LINUX INSTALLER", "Confirm selection?", "Enter Y for yes, N for no.", "", 1);
-    screen driveSelection = screen("EZ LINUX INSTALLER", "Please enter 1 to open drive selection screen.", "", "", 2);
+    screen driveSelection = screen("EZ LINUX INSTALLER", "Please enter 1 to open drive selection screen.", "Note: It is reccomended you write the distro to an external drive. Writing to the internal drive (commonly listed as the C: drive) can lead to computer issues.", "", 2);
     screen fileWriting = screen("EZ LINUX INSTALLER", "Writing ISO file to drive...", "Please do not close this window.", "", 3);
     screen rebootInstruction = screen("EZ LINUX INSTALLER", "Please reboot your computer, this program will automatically access the bootloader and start your distro for installation.", "", "", 4);
     screen openDistro = screen("Opening Linux distro...", "Please do not turn off your computer.", "Upon opening, follow the distro's insallation instructions to complete the process.", "", 5);

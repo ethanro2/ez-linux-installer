@@ -26,7 +26,6 @@ void screenController::screenPath(int currScreen, std::string userInput)
 {
     if(currScreen == 0 && userInput == "1"){
         filePath = openFilePicker();
-        //EDIT FILE PICKER TO RETURN FILE PATH
         switchScreen(screenArray[currScreen]);
     }
     else if(currScreen == 0 && userInput == "2"){
