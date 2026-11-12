@@ -214,23 +214,23 @@ bool sufficientSpace(std::uint64_t driveSize, std::uint64_t isoSize)
 	return driveSize >= isoSize;
 }
 
-void writeToDrive(std::string filePath, std::string drivePath, bool sizeRequirement)
+bool writeToDrive(std::string filePath, std::string drivePath, bool sizeRequirement)
 {
 	if (!sizeRequirement) {
 		std::cout << "The selected USB disk is smaller than the ISO or its capacity could not be read." << std::endl;
-        return;
+        return false;
     }
 
 	if (filePath.empty() || drivePath.empty()) {
 		std::cout << "A source ISO and USB disk must be selected." << std::endl;
-		return;
+		return false;
 	}
 
 	scopedHandle source(CreateFileA(filePath.c_str(), GENERIC_READ, FILE_SHARE_READ,
 		nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr));
 	if (!source.isValid()) {
 		std::cout << "Could not open the ISO file (Windows error " << GetLastError() << ")." << std::endl;
-		return;
+		return false;
 	}
 
 	scopedHandle disk(CreateFileA(drivePath.c_str(), GENERIC_READ | GENERIC_WRITE,
@@ -238,34 +238,34 @@ void writeToDrive(std::string filePath, std::string drivePath, bool sizeRequirem
 	if (!disk.isValid()) {
 		std::cout << "Could not open the USB disk for writing. Run this program as administrator "
 			"and close programs using the disk (Windows error " << GetLastError() << ")." << std::endl;
-		return;
+		return false;
 	}
 
 	DWORD diskNumber = 0;
 	std::uint64_t diskSize = 0;
 	if (!getUsbDiskDetails(disk.get(), diskNumber, diskSize)) {
 		std::cout << "The target is not an accessible USB physical disk; no data was written." << std::endl;
-		return;
+		return false;
 	}
 
 	std::vector<DWORD> windowsDiskNumbers;
 	if (!getWindowsDiskNumbers(windowsDiskNumbers)) {
 		std::cout << "Could not identify the Windows system disk, so the write was cancelled." << std::endl;
-		return;
+		return false;
 	}
 	if (std::find(windowsDiskNumbers.begin(), windowsDiskNumbers.end(), diskNumber) != windowsDiskNumbers.end()) {
 		std::cout << "Refusing to overwrite the disk containing Windows." << std::endl;
-		return;
+		return false;
 	}
 
 	LARGE_INTEGER imageSize = {};
 	if (!GetFileSizeEx(source.get(), &imageSize) || imageSize.QuadPart <= 0) {
 		std::cout << "The selected ISO is empty or its size could not be read." << std::endl;
-		return;
+		return false;
 	}
 	if (static_cast<std::uint64_t>(imageSize.QuadPart) > diskSize) {
 		std::cout << "The USB disk is smaller than the ISO." << std::endl;
-		return;
+		return false;
 	}
 
 	std::cout << "This will erase all data on PhysicalDrive" << diskNumber << " ("
@@ -274,14 +274,14 @@ void writeToDrive(std::string filePath, std::string drivePath, bool sizeRequirem
 	std::getline(std::cin >> std::ws, confirmation);
 	if (confirmation != "ERASE") {
 		std::cout << "Write cancelled." << std::endl;
-		return;
+		return false;
 	}
 
 	lockedVolumes volumes;
 	if (!lockVolumesOnDisk(diskNumber, volumes)) {
 		std::cout << "Could not lock and dismount every mounted volume on the USB disk. "
 			"Close programs using it and retry; no image was written." << std::endl;
-		return;
+		return false;
 	}
 
 	std::vector<char> buffer(1024 * 1024);
@@ -322,9 +322,10 @@ void writeToDrive(std::string filePath, std::string drivePath, bool sizeRequirem
 	if (!writeSucceeded || !FlushFileBuffers(disk.get())) {
 		std::cout << "\nThe USB write did not complete successfully (Windows error "
 			<< GetLastError() << "). The disk may now contain an incomplete image." << std::endl;
-		return;
+		return false;
 	}
 
 	std::cout << "\nISO image written successfully. You can now safely remove the USB disk." << std::endl;
+	return true;
 }
 
