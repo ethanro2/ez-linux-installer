@@ -54,8 +54,11 @@ int main()
 		return 1;
 	}
 
-	std::cout << "Restart into UEFI firmware settings now? Save your work first. "
-		"This opens firmware settings but may not select the USB automatically (y/N): ";
+	std::cout << "The USB is ready to boot.\n"
+		"After restart, find Boot, Boot Options, or Boot Override and choose the USB by its name "
+		"(often shown as UEFI: <USB name>). Menu names vary by computer.\n"
+		"This opens firmware settings but does not select the USB automatically. Save your work.\n"
+		"Restart into UEFI firmware settings now? (y/n): ";
 	char response = 'n';
 	std::cin >> response;
 	if (response == 'y' || response == 'Y') {
