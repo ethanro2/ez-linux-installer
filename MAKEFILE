@@ -1,0 +1,38 @@
+CXX ?= g++
+CXXFLAGS ?= -std=c++17 -Wall -Wextra -Wpedantic
+CPPFLAGS ?=
+
+TARGET := linux-installer.exe
+
+SOURCES := \
+	main.cpp \
+	src/application.cpp \
+	src/windows/fileSelector.cpp \
+	src/windows/firmwareSettings.cpp \
+	src/windows/writeToDrive.cpp
+
+OBJECTS := $(SOURCES:.cpp=.o)
+WINDOWS_LIBRARIES := -lcomdlg32
+
+.PHONY: all clean help
+
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS)
+	$(CXX) $(CXXFLAGS) $(OBJECTS) -o $@ $(WINDOWS_LIBRARIES)
+
+%.o: %.cpp
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c $< -o $@
+
+-include $(OBJECTS:.o=.d)
+
+clean:
+	$(RM) $(OBJECTS) $(OBJECTS:.o=.d) $(TARGET)
+
+help:
+	@echo "Targets:"
+	@echo "  all    Build linux-installer.exe (default)"
+	@echo "  clean  Remove objects, dependency files, and executable"
+	@echo ""
+	@echo "Build with MinGW: make -f MAKEFILE"
+	@echo "Override compiler: make -f MAKEFILE CXX=x86_64-w64-mingw32-g++"
