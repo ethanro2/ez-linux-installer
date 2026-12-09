@@ -1,7 +1,7 @@
 # The Easy Linux Installer
 
-NOTE: This program is still under development and as not yet been tested on proper hardware. As such, it is not reccomended to run the program in its current state. 
-Unit tests currently being written and 
+NOTE: This program is still under development and has not yet been tested on proper hardware. As such, it is not reccomended to run the program in its current state. 
+Unit testing of functionality still needs to be written and run.
 
 This programs' purpose is to simplify and automate most of the process for installing a Linux distro. 
 
