@@ -1,4 +1,4 @@
-# The Easy Linux Installer
+# The Easy Linux Installer (Prototype)
 
 NOTE: This program is still under development and has not yet been tested on proper hardware. As such, it is not reccomended to run the program in its current state. 
 Unit testing of functionality still needs to be written and run.
